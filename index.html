@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+}
+#fxCanvas{position:fixed;inset:0;z-index:-1;}
+
+.slide{
+  position:absolute;
+  width:360px;
+  max-height:700px;
+  background:white;
+  border-radius:25px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+  display:none;
+  overflow-y:auto;
+}
+.slide.active{display:block;animation:popIn .8s ease;}
+
+@keyframes popIn{
+  from{opacity:0;transform:scale(.7);}
+  to{opacity:1;transform:scale(1);}
+}
+
+h1{font-family:'Playfair Display',serif;color:#e84393;text-shadow:0 0 10px rgba(255,105,180,.5);}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:14px;
+  font-size:1.2em;
+  cursor:pointer;
+  font-family:Poppins;
+  background:#2d2d2d;
+  color:white;
+  transition:0.3s;
+}
+button:hover{background:#1a1a1a;}
+
+.next{background:#6c5ce7;color:white;}
+.next:hover{background:#4b3cb5;}
+
+.love-intro{font-size:.9em;margin-bottom:10px;color:#555;line-height:1.4em;}
+.love-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:10px;margin-top:10px;justify-items:center;padding-bottom:20px;
+}
+.love-card{
+  background:#ffd6e7;padding:10px;border-radius:14px;
+  font-size:.78em;box-shadow:0 6px 14px rgba(255,105,180,.35);
+  animation:fadeUp .6s ease forwards;opacity:0;width:100%;box-sizing:border-box;text-align:center;
+}
+@keyframes fadeUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.kiss{position:fixed;font-size:28px;pointer-events:none;}
+
+.envelopes{display:flex;flex-direction:column;gap:18px;}
+.envelope{
+  width:220px;height:140px;background:#f8c6c6;
+  margin:auto;border-radius:12px;
+  cursor:pointer;position:relative;overflow:hidden;
+}
+.flap{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:#f4a4a4;
+  clip-path:polygon(0 0,50% 50%,100% 0%);
+  transform-origin:top;
+  transition:.6s;
+}
+.letter{position:absolute;bottom:-100%;width:100%;height:100%;background:white;transition:.6s;display:flex;align-items:center;justify-content:center;}
+.envelope.open .flap{transform:rotateX(180deg);}
+.envelope.open .letter{bottom:0;}
+.letter img{width:180px;border-radius:10px;}
+
+.slide-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 20px auto;
+  max-width: 300px;
+}
+
+.slide-buttons button {
+  width: 100%;
+  padding: 12px 0;
+  font-size: 1em;
+}
+
+#s6{
+  position:relative;
+}
+
+#valWeekContainer{
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+
+.val-week-box{
+  background:white;
+  width:100%;
+  max-width:310px;
+  min-height:320px;
+  border-radius:20px;
+  padding:20px 15px 60px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  animation:fadeInText 1.2s ease forwards;
+}
+
+.val-week-box h3{
+  font-family:'Playfair Display',serif;
+  color:#e84393;
+  margin:0;
+}
+
+.val-week-box img{
+  width:230px;
+  border-radius:14px;
+}
+
+#s6 .next{
+  position:absolute;
+  bottom:18px;
+  right:18px;
+}
+
+@keyframes fadeInText {
+  0% {opacity: 0; transform: scale(0.8);}
+  100% {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fxCanvas"></canvas>
+
+<div class="slide active" id="startSlide">
+  <p style="font-size:.85em;color:#555;">Hiiii Kukulyaa😋 start button press kar</p>
+  <button style="font-size:1.5em;padding:20px 40px;" onclick="startExperience()">Start 💖</button>
+</div>
+
+<div class="slide" id="s1">
+<h1>Will you be my Valentine Malkin ji?🥹🙏🏻</h1>
+<p>Official invite from your future husband (cutu)</p>
+<div style="position:relative;height:90px;">
+<button class="yes" id="yesBtn">YES! 💖</button>
+<button class="no" id="runNo">No :(</button>
+</div>
+</div>
+
+<div class="slide" id="s1a">
+  <h1 class="fade-in">
+    Hihihihihihihihihihihihihi😋😋😋🥰🥰🥰🥰❤️🤌🏻🤌🏻🤌🏻🫂🫂❤️😘😘😘
+  </h1>
+  <div style="margin-top:20px;">
+    <button class="next" onclick="goSlide(2)">Next ➜</button>
+  </div>
+</div>
+
+<div class="slide" id="s2">
+  <h1>Good job babydoll 😋</h1>
+  <p>You just unlocked unlimited hugs, kisses and cuddles<br>(redeemable very soon I promise)</p>
+  <p><b>Now you’re stuck with me forever ∞</b></p>
+
+  <div class="slide-buttons">
+    <button class="yes" onclick="goSlide(3)">Wait… do you want to change your mind? 😏</button>
+    <button class="no" onclick="goSlide(3)">Actually… No 😈</button>
+  </div>
+
+  <div style="margin-top:15px;text-align:center;">
+    <button class="next" onclick="goSlide(3)">Next ➜</button>
+  </div>
+</div>
+
+<div class="slide" id="s3">
+<h1>No take-backs allowed 😈</h1>
+<p>❌ You’re legally mine now (I checked)</p>
+<p>❌ Every “no” = 10 extra kisses when we meet</p>
+<p>✅ You’re stuck with me forever</p>
+<p><b>Deal with it 😘💕</b></p>
+<div style="margin-top:20px;">
+<button class="next" onclick="goSlide(4)">Next ➜</button>
+</div>
+</div>
+
+<div class="slide" id="s4">
+<h1>Things I Love About You 💖</h1>
+<p class="love-intro">
+Even if you’re miles away, you’re still my favorite person.  
+Distance is just a number, but us? We’re infinite.  
+Every single day I fall a little more in love with you and honestly, I’m not even mad about it.  
+Every single day makes me realize how lucky I am to have you in my life.
+</p>
+<div class="love-grid" id="loveGrid"></div>
+<div style="margin-top:20px;">
+<button class="next" onclick="goSlide(5)">Next ➜</button>
+</div>
+</div>
+
+<div class="slide" id="s5">
+<h1>Surprise For You 💌</h1>
+<div class="envelopes">
+<div class="envelope" onclick="openEnv(this)"><div class="flap"></div><div class="letter"><img src="env1.jpg"></div></div>
+<div class="envelope" onclick="openEnv(this)"><div class="flap"></div><div class="letter"><img src="env2.jpg"></div></div>
+<div class="envelope" onclick="openEnv(this)"><div class="flap"></div><div class="letter"><img src="env3.jpg"></div></div>
+</div>
+<button class="next" onclick="goSlide(6)">Next ➜</button>
+</div>
+
+<div class="slide" id="s6">
+  <h1>I'm Sorry 😔💖</h1>
+  <p>
+    I won't be able to meet you every day during this Valentine's week,  
+    but here is my presence in a cute way… 💌
+  </p>
+
+  <div id="valWeekContainer"></div>
+
+  <button class="next" onclick="goSlide(7)">Next ➜</button>
+</div>
+
+<div class="slide" id="s7">
+<h1>Thank You My Valentine 😘💋</h1>
+<p>Sending infinite kisses…</p>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+const canvas=document.getElementById("fxCanvas");
+const ctx=canvas.getContext("2d");
+const song=document.getElementById("song");
+song.volume=0.5;
+
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resize();addEventListener("resize",resize);
+
+let fireworks=[];
+let celebration=false;
+
+class Firework {
+  constructor() { this.x = Math.random() * canvas.width; this.y = canvas.height * 0.6; this.particles = []; this.exploded = false; }
+  explode() {
+    const count = Math.floor(Math.random() * 40) + 40;
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 7 + 4;
+      this.particles.push({ x: this.x, y: this.y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, alpha:1, size: Math.random()*45+45 });
+    }
+    this.exploded=true;
+  }
+  update(){
+    if(!this.exploded) return;
+    this.particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.08;p.alpha-=0.018;});
+    this.particles=this.particles.filter(p=>p.alpha>0);
+  }
+  draw(){this.particles.forEach(p=>{ctx.globalAlpha=p.alpha;ctx.font=p.size+"px serif";ctx.fillText("❤️",p.x,p.y);ctx.globalAlpha=1;});}
+}
+function updateCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height);if(celebration && Math.random()<0.2) fireworks.push(new Firework());fireworks.forEach((f,i)=>{if(!f.exploded) f.explode();f.update();f.draw();if(f.particles.length===0) fireworks.splice(i,1);});requestAnimationFrame(updateCanvas);}
+updateCanvas();
+
+function goSlide(slide){
+  document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
+  if(slide === "start") document.getElementById("startSlide").classList.add("active");
+  else document.getElementById("s"+slide).classList.add("active");
+  if(slide !== 2){celebration=false;fireworks.length=0;}
+  if(slide===4) loadLove();
+  if(slide===6) loadValWeek();
+  if(slide===7){let fade=setInterval(()=>{if(song.volume>0.05)song.volume-=0.05;else{song.volume=0;song.pause();clearInterval(fade);}},150);kissLoop();}
+}
+
+function startExperience(){
+
+  song.muted = false;
+
+  song.play().catch(()=>{});
+
+  song.addEventListener("loadedmetadata", function handler(){
+    song.currentTime = 15;
+    song.play().catch(()=>{});
+    song.removeEventListener("loadedmetadata", handler);
+  });
+
+  goSlide(1);
+}
+
+document.getElementById("yesBtn").addEventListener("click",()=>{
+  if(navigator.vibrate){
+    navigator.vibrate([3000]);
+  }
+
+  goSlide("1a");
+  celebration=true;
+  for(let i=0;i<4;i++)fireworks.push(new Firework());
+});
+
+let tries=0;
+const noBtn=document.getElementById("runNo");
+noBtn.addEventListener("click",()=>{tries++;if(tries>=3){noBtn.style.display="none";return;}noBtn.style.position="absolute";noBtn.style.left=Math.random()*(340-noBtn.offsetWidth)+"px";noBtn.style.top=Math.random()*60+"px";});
+
+function openEnv(e){e.classList.toggle("open");}
+
+const lovePoints=["Your beautiful smile","The effort you put into us","Your late night texts","How you never give up on us","Your caring heart","Your loyalty","Your honesty","The way you motivate me","Your sweetness","How you listen to me","Your patience","The love you show daily","Your sacrifices","Your dedication","How you understand me","Your warmth","Your kindness","Your laughter","Your faith in us","Everything about you"];
+function loadLove(){const grid=document.getElementById("loveGrid");grid.innerHTML="";lovePoints.forEach((t,i)=>{setTimeout(()=>{const d=document.createElement("div");d.className="love-card";d.textContent="💗 "+t;grid.appendChild(d);},i*120);});}
+
+function kissLoop(){setInterval(()=>{const k=document.createElement("div");k.className="kiss";k.textContent="💋";k.style.left=Math.random()*100+"vw";k.style.top=Math.random()*100+"vh";document.body.appendChild(k);k.animate([{opacity:1},{opacity:0,transform:"scale(2)"}],{duration:2000});setTimeout(()=>k.remove(),2100);},300);}
+
+const valWeekDays=[
+  "Happy Rose Day",
+  "Happy Propose Day",
+  "Happy Chocolate Day",
+  "Happy Teddy Day",
+  "Happy Promise Day",
+  "Happy Hug Day",
+  "Happy Kiss Day",
+  "Happy Valentine’s Day Shanu🥹❤️"
+];
+
+const valWeekImages=["img1.jpg","img2.jpg","img3.jpg","img4.jpg","img5.jpg","img6.jpg","img7.jpg","img8.jpg"];
+
+function loadValWeek(){
+  const container=document.getElementById("valWeekContainer");
+  container.innerHTML="";
+
+  let index=0;
+
+  function showDay(){
+    container.innerHTML="";
+
+    const box=document.createElement("div");
+    box.className="val-week-box";
+
+    const h=document.createElement("h3");
+    h.textContent=valWeekDays[index];
+    box.appendChild(h);
+
+    const img=document.createElement("img");
+    img.src=valWeekImages[index];
+    box.appendChild(img);
+
+    container.appendChild(box);
+
+    setTimeout(()=>{
+      box.style.opacity="0";
+      box.style.transform="scale(0.8)";
+    },3200);
+
+    setTimeout(()=>{
+      index++;
+      if(index < valWeekDays.length) showDay();
+    },4000);
+  }
+
+  showDay();
+}
+</script>
+
+</body>
+</html>
+
+
